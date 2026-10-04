@@ -20,6 +20,7 @@ dist-ssr
 .wrangler/
 .dev.vars
 OnCRE_Website_Copy_v7_Benchmarked  short copy.md
+OnCRE_Website_Copy_v7_Benchmarked-update-website.md
 
 # Editor directories and files
 .vscode/*

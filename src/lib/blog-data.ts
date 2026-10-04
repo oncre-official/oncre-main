@@ -6,6 +6,7 @@ import blog2Image from "@/assets/blog2.jpeg";
 import blog1Image from "@/assets/blog1.jpeg";
 import howToRecoverDebtsContent from "@/assets/blog/how-to-recover-debts.md?raw";
 import howToCreateCreditPolicyContent from "@/assets/blog/how-to-create-a-credit-policy-for-your-business.md?raw";
+import understandingTradeCreditContent from "@/assets/blog/understanding-trade-credit-in-nigeria.md?raw";
 
 export type BlogPost = {
   title: string;
@@ -18,6 +19,16 @@ export type BlogPost = {
 };
 
 export const BLOG_POSTS: BlogPost[] = [
+  {
+    slug: "understanding-trade-credit-nigeria",
+    category: "Trade Credit",
+    date: "Aug 10, 2026",
+    title: "How Trade Credit Helps Nigerian Businesses Buy, Sell, and Scale",
+    excerpt:
+      "Buying and selling on credit keeps Nigerian markets moving. Here is how structured trade credit protects sellers, empowers buyers, and builds lasting credit history.",
+    image: blog1Image,
+    content: understandingTradeCreditContent,
+  },
   {
     slug: "how-to-create-a-credit-policy",
     category: "Insights",

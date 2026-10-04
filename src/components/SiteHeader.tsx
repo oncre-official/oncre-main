@@ -2,11 +2,18 @@ import { Link } from "@tanstack/react-router";
 import { useState, useRef, useEffect } from "react";
 import {
   Menu, X, ChevronDown, BellRing, ShieldCheck, ChevronRight,
-  Building2,
+  Building2, Store,
 } from "lucide-react";
 import { OnCreLogo } from "./OnCreLogo";
 import { cn } from "@/lib/utils";
 import { useHeroConfig } from "@/lib/hero-context";
+
+const tradeCreditProduct = {
+  to: "/solutions/trade-credit",
+  label: "Trade Credit",
+  desc: "Buy and sell goods on credit with confidence.",
+  icon: Store,
+} as const;
 
 const trackingProduct = {
   to: "/solutions/tracking",
@@ -49,7 +56,7 @@ export function SiteHeader() {
   const inHero = useHeroScrolled();
   const [open, setOpen] = useState(false);
   const [productsOpen, setProductsOpen] = useState(false);
-  const [recoveryOpen, setRecoveryOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState<"trade-credit" | "tracking" | "recovery">("trade-credit");
   const productsRef = useRef<HTMLDivElement>(null);
 
   // Close products dropdown on outside click
@@ -57,7 +64,7 @@ export function SiteHeader() {
     function onClickOutside(e: MouseEvent) {
       if (productsRef.current && !productsRef.current.contains(e.target as Node)) {
         setProductsOpen(false);
-        setRecoveryOpen(false);
+        setActiveTab("trade-credit");
       }
     }
     document.addEventListener("mousedown", onClickOutside);
@@ -154,18 +161,41 @@ export function SiteHeader() {
                 <div className="flex rounded-2xl border border-border bg-background shadow-2xl overflow-hidden" style={{ minWidth: "560px" }}>
 
                   {/* ── LEFT COLUMN: category list ── */}
-                  <div className="w-52 shrink-0 border-r border-border/60 p-3 flex flex-col gap-0.5">
+                  <div className="w-56 shrink-0 border-r border-border/60 p-3 flex flex-col gap-1">
+                    {/* Trade Credit */}
+                    <Link
+                      to={tradeCreditProduct.to}
+                      onClick={() => setProductsOpen(false)}
+                      onMouseEnter={() => setActiveTab("trade-credit")}
+                      className={cn(
+                        "group rounded-xl px-4 py-3 transition-colors cursor-pointer text-left",
+                        activeTab === "trade-credit" ? "bg-brand-tint" : "hover:bg-brand-tint/60",
+                      )}
+                    >
+                      <div className="flex items-center justify-between">
+                        <div className="text-sm font-semibold text-navy">
+                          {tradeCreditProduct.label}
+                        </div>
+                        <span className="rounded-full bg-blue-100 px-2 py-0.5 text-[9px] font-bold text-blue-700">
+                          Flagship
+                        </span>
+                      </div>
+                      <div className="mt-0.5 text-xs text-muted-foreground leading-relaxed">
+                        {tradeCreditProduct.desc}
+                      </div>
+                    </Link>
+
                     {/* Tracking */}
                     <Link
                       to={trackingProduct.to}
                       onClick={() => setProductsOpen(false)}
-                      onMouseEnter={() => setRecoveryOpen(false)}
+                      onMouseEnter={() => setActiveTab("tracking")}
                       className={cn(
-                        "group rounded-xl px-4 py-3 transition-colors cursor-pointer",
-                        !recoveryOpen ? "bg-brand-tint" : "hover:bg-brand-tint/60",
+                        "group rounded-xl px-4 py-3 transition-colors cursor-pointer text-left",
+                        activeTab === "tracking" ? "bg-brand-tint" : "hover:bg-brand-tint/60",
                       )}
                     >
-                      <div className="text-base font-semibold text-navy">
+                      <div className="text-sm font-semibold text-navy">
                         {trackingProduct.label}
                       </div>
                       <div className="mt-0.5 text-xs text-muted-foreground leading-relaxed">
@@ -175,13 +205,13 @@ export function SiteHeader() {
 
                     {/* Debt Recovery */}
                     <div
-                      onMouseEnter={() => setRecoveryOpen(true)}
+                      onMouseEnter={() => setActiveTab("recovery")}
                       className={cn(
                         "rounded-xl px-4 py-3 transition-colors cursor-default",
-                        recoveryOpen ? "bg-brand-tint" : "hover:bg-brand-tint/60",
+                        activeTab === "recovery" ? "bg-brand-tint" : "hover:bg-brand-tint/60",
                       )}
                     >
-                      <div className="text-base font-semibold text-navy flex items-center justify-between">
+                      <div className="text-sm font-semibold text-navy flex items-center justify-between">
                         Debt Recovery
                         <ChevronRight className="size-3.5 text-muted-foreground" />
                       </div>
@@ -192,34 +222,58 @@ export function SiteHeader() {
                   </div>
 
                   {/* ── RIGHT COLUMN: sub-items ── */}
-                  <div className="flex-1 p-4 flex flex-col gap-1">
-                    {!recoveryOpen ? (
-                      /* Tracking detail */
-                      <div className="flex flex-col justify-center h-full px-2 py-4">
+                  <div className="flex-1 p-4 flex flex-col gap-1 justify-center">
+                    {activeTab === "trade-credit" && (
+                      <div className="flex flex-col justify-center h-full px-2 py-2">
+                        <div className="rounded-lg bg-blue-50 p-2.5 text-blue-600 w-fit mb-3">
+                          <Store className="size-5" />
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <p className="text-sm font-semibold text-navy">Trade Credit Platform</p>
+                          <span className="rounded bg-blue-600 px-1.5 py-0.5 text-[10px] font-bold uppercase text-white">
+                            Flagship
+                          </span>
+                        </div>
+                        <p className="mt-1 text-xs text-muted-foreground leading-relaxed max-w-[260px]">
+                          Buy or sell goods on credit with confidence. Verified buyer limits, payment tracking, and recovery protection.
+                        </p>
+                        <Link
+                          to={tradeCreditProduct.to}
+                          onClick={() => setProductsOpen(false)}
+                          className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-brand hover:text-navy transition-colors"
+                        >
+                          Explore Trade Credit <ChevronRight className="size-3" />
+                        </Link>
+                      </div>
+                    )}
+
+                    {activeTab === "tracking" && (
+                      <div className="flex flex-col justify-center h-full px-2 py-2">
                         <div className="rounded-lg bg-blue-50 p-2.5 text-blue-600 w-fit mb-3">
                           <BellRing className="size-5" />
                         </div>
                         <p className="text-sm font-semibold text-navy">Tracking &amp; Reminders</p>
-                        <p className="mt-1 text-xs text-muted-foreground leading-relaxed max-w-[220px]">
-                          Record every credit sale and let OnCRE send automatic WhatsApp reminders - no manual follow-up needed.
+                        <p className="mt-1 text-xs text-muted-foreground leading-relaxed max-w-[260px]">
+                          Record credit given and let OnCRE send automatic WhatsApp reminders - no manual follow-up needed.
                         </p>
                         <Link
                           to={trackingProduct.to}
                           onClick={() => setProductsOpen(false)}
                           className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-brand hover:text-navy transition-colors"
                         >
-                          Explore tracking <ChevronRight className="size-3" />
+                          Explore Tracking <ChevronRight className="size-3" />
                         </Link>
                       </div>
-                    ) : (
-                      /* Recovery sub-items */
+                    )}
+
+                    {activeTab === "recovery" && (
                       recoverySubItems.map((sub) => {
                         const SubIcon = sub.icon;
                         return (
                           <Link
                             key={sub.to}
                             to={sub.to}
-                            onClick={() => { setProductsOpen(false); setRecoveryOpen(false); }}
+                            onClick={() => setProductsOpen(false)}
                             className="group flex items-start gap-4 rounded-xl p-3 hover:bg-brand-tint transition-colors"
                           >
                             <div className="rounded-lg bg-blue-50 p-2 text-blue-600 mt-0.5 shrink-0">
@@ -308,6 +362,9 @@ export function SiteHeader() {
           <div className="mt-1 px-3 pt-2 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
             Products
           </div>
+          <MobileLink to={tradeCreditProduct.to} onClose={() => setOpen(false)}>
+            {tradeCreditProduct.label} (Flagship)
+          </MobileLink>
           <MobileLink to={trackingProduct.to} onClose={() => setOpen(false)}>
             {trackingProduct.label}
           </MobileLink>

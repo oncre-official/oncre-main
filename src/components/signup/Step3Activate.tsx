@@ -6,10 +6,10 @@ import { useMerchant } from "@/lib/merchant-context";
 export function Step3Activate({ onNext }: { onNext: () => void }) {
   const { merchant, setMerchant } = useMerchant();
 
-  const [tracking, setTracking] = useState(true);
-  const [tradeCreditSelling, setTradeCreditSelling] = useState(merchant.activeServices.tradeCreditSelling || true);
-  const [tradeCreditBuying, setTradeCreditBuying] = useState(merchant.activeServices.tradeCreditBuying || false);
-  const [recovery, setRecovery] = useState(merchant.activeServices.recovery || false);
+  const [tracking, setTracking] = useState<boolean>(true);
+  const [tradeCreditSelling, setTradeCreditSelling] = useState<boolean>(merchant.activeServices.tradeCreditSelling ?? true);
+  const [tradeCreditBuying, setTradeCreditBuying] = useState<boolean>(merchant.activeServices.tradeCreditBuying ?? false);
+  const [recovery, setRecovery] = useState<boolean>(merchant.activeServices.recovery ?? false);
 
   const handleFinish = () => {
     setMerchant((prev) => ({

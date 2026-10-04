@@ -18,6 +18,7 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DashboardIndexRouteImport } from './routes/dashboard/index'
+import { Route as SolutionsTradeCreditRouteImport } from './routes/solutions.trade-credit'
 import { Route as SolutionsTrackingRouteImport } from './routes/solutions.tracking'
 import { Route as SolutionsRecoveryEnterpriseRouteImport } from './routes/solutions.recovery-enterprise'
 import { Route as SolutionsRecoveryBusinessRouteImport } from './routes/solutions.recovery-business'
@@ -70,6 +71,11 @@ const DashboardIndexRoute = DashboardIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => DashboardRoute,
+} as any)
+const SolutionsTradeCreditRoute = SolutionsTradeCreditRouteImport.update({
+  id: '/solutions/trade-credit',
+  path: '/solutions/trade-credit',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const SolutionsTrackingRoute = SolutionsTrackingRouteImport.update({
   id: '/solutions/tracking',
@@ -125,6 +131,7 @@ export interface FileRoutesByFullPath {
   '/solutions/recovery-business': typeof SolutionsRecoveryBusinessRoute
   '/solutions/recovery-enterprise': typeof SolutionsRecoveryEnterpriseRoute
   '/solutions/tracking': typeof SolutionsTrackingRoute
+  '/solutions/trade-credit': typeof SolutionsTradeCreditRoute
   '/dashboard/': typeof DashboardIndexRoute
 }
 export interface FileRoutesByTo {
@@ -142,6 +149,7 @@ export interface FileRoutesByTo {
   '/solutions/recovery-business': typeof SolutionsRecoveryBusinessRoute
   '/solutions/recovery-enterprise': typeof SolutionsRecoveryEnterpriseRoute
   '/solutions/tracking': typeof SolutionsTrackingRoute
+  '/solutions/trade-credit': typeof SolutionsTradeCreditRoute
   '/dashboard': typeof DashboardIndexRoute
 }
 export interface FileRoutesById {
@@ -161,6 +169,7 @@ export interface FileRoutesById {
   '/solutions/recovery-business': typeof SolutionsRecoveryBusinessRoute
   '/solutions/recovery-enterprise': typeof SolutionsRecoveryEnterpriseRoute
   '/solutions/tracking': typeof SolutionsTrackingRoute
+  '/solutions/trade-credit': typeof SolutionsTradeCreditRoute
   '/dashboard/': typeof DashboardIndexRoute
 }
 export interface FileRouteTypes {
@@ -181,6 +190,7 @@ export interface FileRouteTypes {
     | '/solutions/recovery-business'
     | '/solutions/recovery-enterprise'
     | '/solutions/tracking'
+    | '/solutions/trade-credit'
     | '/dashboard/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -198,6 +208,7 @@ export interface FileRouteTypes {
     | '/solutions/recovery-business'
     | '/solutions/recovery-enterprise'
     | '/solutions/tracking'
+    | '/solutions/trade-credit'
     | '/dashboard'
   id:
     | '__root__'
@@ -216,6 +227,7 @@ export interface FileRouteTypes {
     | '/solutions/recovery-business'
     | '/solutions/recovery-enterprise'
     | '/solutions/tracking'
+    | '/solutions/trade-credit'
     | '/dashboard/'
   fileRoutesById: FileRoutesById
 }
@@ -233,6 +245,7 @@ export interface RootRouteChildren {
   SolutionsRecoveryBusinessRoute: typeof SolutionsRecoveryBusinessRoute
   SolutionsRecoveryEnterpriseRoute: typeof SolutionsRecoveryEnterpriseRoute
   SolutionsTrackingRoute: typeof SolutionsTrackingRoute
+  SolutionsTradeCreditRoute: typeof SolutionsTradeCreditRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -299,6 +312,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/dashboard/'
       preLoaderRoute: typeof DashboardIndexRouteImport
       parentRoute: typeof DashboardRoute
+    }
+    '/solutions/trade-credit': {
+      id: '/solutions/trade-credit'
+      path: '/solutions/trade-credit'
+      fullPath: '/solutions/trade-credit'
+      preLoaderRoute: typeof SolutionsTradeCreditRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/solutions/tracking': {
       id: '/solutions/tracking'
@@ -382,6 +402,7 @@ const rootRouteChildren: RootRouteChildren = {
   SolutionsRecoveryBusinessRoute: SolutionsRecoveryBusinessRoute,
   SolutionsRecoveryEnterpriseRoute: SolutionsRecoveryEnterpriseRoute,
   SolutionsTrackingRoute: SolutionsTrackingRoute,
+  SolutionsTradeCreditRoute: SolutionsTradeCreditRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
