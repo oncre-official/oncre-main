@@ -257,8 +257,16 @@ export function SiteHeader() {
         {/* CTA */}
         <div className="hidden items-center gap-3 lg:flex">
           <Link
-            // to="/login"
-            to="/contact"
+            to="/login"
+            className={cn(
+              "px-3 py-2 text-sm font-medium transition-colors duration-300",
+              dark ? "text-white/80 hover:text-white" : "text-navy hover:text-brand",
+            )}
+          >
+            Sign in
+          </Link>
+          <Link
+            to="/signup"
             className={cn(
               "rounded-md px-4 py-2 text-sm font-semibold transition-all duration-300",
               dark
@@ -314,13 +322,22 @@ export function SiteHeader() {
           <MobileLink to="/contact" onClose={() => setOpen(false)}>
             Contact Us
           </MobileLink>
-          <Link
-            to="/contact"
-            onClick={() => setOpen(false)}
-            className="mt-3 rounded-md bg-brand px-3 py-2 text-center text-sm font-semibold text-brand-foreground"
-          >
-            Get Started
-          </Link>
+          <div className="mt-2 pt-2 border-t border-border/60 flex flex-col gap-2">
+            <Link
+              to="/login"
+              onClick={() => setOpen(false)}
+              className="rounded-md border border-border px-3 py-2 text-center text-sm font-semibold text-navy hover:bg-slate-50"
+            >
+              Sign in
+            </Link>
+            <Link
+              to="/signup"
+              onClick={() => setOpen(false)}
+              className="rounded-md bg-brand px-3 py-2 text-center text-sm font-semibold text-brand-foreground"
+            >
+              Create Merchant Account
+            </Link>
+          </div>
         </div>
       </div>
     </header>

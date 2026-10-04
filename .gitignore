@@ -19,6 +19,7 @@ dist-ssr
 # Wrangler / Cloudflare
 .wrangler/
 .dev.vars
+OnCRE_Website_Copy_v7_Benchmarked  short copy.md
 
 # Editor directories and files
 .vscode/*
