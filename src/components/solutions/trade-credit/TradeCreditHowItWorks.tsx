@@ -78,7 +78,7 @@ export function TradeCreditHowItWorks() {
 
         <div className="mt-12 text-center">
           <p className="text-sm font-medium text-blue-200/90 bg-white/5 py-3 px-6 rounded-full inline-block border border-white/10">
-            ✨ Every completed transaction builds a clearer credit history.
+            Every completed transaction builds a clearer credit history.
           </p>
         </div>
       </div>
