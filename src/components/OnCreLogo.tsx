@@ -1,4 +1,7 @@
 import { cn } from "@/lib/utils";
+import { getBrandSeason } from "@/lib/season";
+import festiveRedLogo from "@/assets/logo-festive-red.png";
+import festiveBlueLogo from "@/assets/logo-festive-blue.png";
 
 type Props = {
   className?: string;
@@ -46,10 +49,27 @@ export function OnCreMark({ className }: { className?: string }) {
 // </svg>
 
 
+const FESTIVE_LOGOS = {
+  "festive-red": festiveRedLogo,
+  "festive-blue": festiveBlueLogo,
+} as const;
+
 export function OnCreLogo({ className, wordmark = true, markClassName }: Props) {
+  const season = getBrandSeason();
+  const festiveSrc = season === "default" ? null : FESTIVE_LOGOS[season];
+
   return (
     <span className={cn("inline-flex items-center gap-2", className)}>
-      <OnCreMark className={cn("size-7 text-brand", markClassName)} />
+      {festiveSrc ? (
+        <img
+          src={festiveSrc}
+          alt=""
+          aria-hidden="true"
+          className={cn("size-7 shrink-0 object-contain scale-[1.65]", markClassName)}
+        />
+      ) : (
+        <OnCreMark className={cn("size-7 text-brand", markClassName)} />
+      )}
       {wordmark && (
         <span className="text-[1.15rem] font-bold tracking-tight text-current">
           OnCRE

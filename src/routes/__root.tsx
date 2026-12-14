@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { HeroProvider } from "../lib/hero-context";
+import { getFaviconHref } from "../lib/favicon";
 
 function NotFoundComponent() {
   return (
@@ -85,7 +86,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "Track customer credit, send automatic reminders, and recover overdue payments. Built for Nigerian businesses and financial institutions.",
       },
       { name: "author", content: "OnCRE" },
-      { property: "og:title", content: "OnCRE | Credit Management & Debt Recovery Platform Nigeria" },
+      {
+        property: "og:title",
+        content: "OnCRE | Credit Management & Debt Recovery Platform Nigeria",
+      },
       {
         property: "og:description",
         content:
@@ -93,12 +97,35 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "OnCRE | Credit Management & Debt Recovery Platform Nigeria" },
-      { name: "description", content: "Track customer credit, send automatic reminders, and recover overdue payments. Built for Nigerian businesses and financial institutions." },
-      { property: "og:description", content: "Track customer credit, send automatic reminders, and recover overdue payments. Built for Nigerian businesses and financial institutions." },
-      { name: "twitter:description", content: "Track customer credit, send automatic reminders, and recover overdue payments. Built for Nigerian businesses and financial institutions." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/07100378-4a90-4b7e-a28e-314c4bf31f0e/id-preview-db843fab--3dbdb792-9992-4360-9ae0-a4f776e1b8dd.lovable.app-1783200187968.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/07100378-4a90-4b7e-a28e-314c4bf31f0e/id-preview-db843fab--3dbdb792-9992-4360-9ae0-a4f776e1b8dd.lovable.app-1783200187968.png" },
+      {
+        name: "twitter:title",
+        content: "OnCRE | Credit Management & Debt Recovery Platform Nigeria",
+      },
+      {
+        name: "description",
+        content:
+          "Track customer credit, send automatic reminders, and recover overdue payments. Built for Nigerian businesses and financial institutions.",
+      },
+      {
+        property: "og:description",
+        content:
+          "Track customer credit, send automatic reminders, and recover overdue payments. Built for Nigerian businesses and financial institutions.",
+      },
+      {
+        name: "twitter:description",
+        content:
+          "Track customer credit, send automatic reminders, and recover overdue payments. Built for Nigerian businesses and financial institutions.",
+      },
+      {
+        property: "og:image",
+        content:
+          "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/07100378-4a90-4b7e-a28e-314c4bf31f0e/id-preview-db843fab--3dbdb792-9992-4360-9ae0-a4f776e1b8dd.lovable.app-1783200187968.png",
+      },
+      {
+        name: "twitter:image",
+        content:
+          "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/07100378-4a90-4b7e-a28e-314c4bf31f0e/id-preview-db843fab--3dbdb792-9992-4360-9ae0-a4f776e1b8dd.lovable.app-1783200187968.png",
+      },
     ],
 
     links: [
@@ -106,7 +133,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: getFaviconHref(), type: "image/x-icon" },
     ],
   }),
   shellComponent: RootShell,
